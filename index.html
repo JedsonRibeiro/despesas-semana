@@ -127,7 +127,8 @@ async function persistEntries(){const db=await openDB();await new Promise((resol
 
 const $=id=>document.getElementById(id);
 const money=n=>Number(n||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
-const num=s=>{if(typeof s==="number")return s;let v=String(s||"").trim().replace(/[R$\s]/g,"").replace(/\./g,"").replace(",",".");return parseFloat(v)||0};
+const num=s=>{if(typeof s==="number")return s;let v=String(s||"").trim().replace(/[R$\s]/g,"");if(v.includes(",")){v=v.replace(/\./g,"").replace(",",".")}else if(!/^\d+\.\d{1,2}$/.test(v)){v=v.replace(/\./g,"")}return parseFloat(v)||0};
+const formatCurrencyField=v=>{if(String(v??"").trim()==="")return "";return num(v).toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2})};
 const dateISO=d=>{let x=new Date(d);return new Date(x.getTime()-x.getTimezoneOffset()*60000).toISOString().slice(0,10)};
 const parseDate=s=>{let m=String(s||"").match(/(\d{2})\/(\d{2})\/(\d{4})/);return m?`${m[3]}-${m[2]}-${m[1]}`:dateISO(new Date())};
 function weekStart(iso){let d=new Date(iso+"T12:00:00");let day=(d.getDay()+6)%7;d.setDate(d.getDate()-day);return dateISO(d)}
@@ -153,6 +154,7 @@ function itemRow(name="",value=""){let d=document.createElement("div");d.classNa
 function openEditor(e=null){editing=e?.id||null;selectedCat=e?.cat||"Alim";$("modalTitle").textContent=e?"Editar despesa":"Nova despesa";$("date").value=e?.date||dateISO(new Date());["city","state","place","notes"].forEach(k=>$(k).value=e?.[k]??(k==="state"?"RS":""));["amount","gross","discount"].forEach(k=>$(k).value=e&&e[k]!=null?Number(e[k]).toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2}):"");$("items").innerHTML="";(e?.items||[]).forEach(i=>itemRow(i.name,i.value));setCats();$("deleteEntry").classList.toggle("hidden",!e);$("editModal").classList.add("show")}
 function editEntry(id){openEditor(entries.find(e=>e.id===id))}
 function closeEditor(){$("editModal").classList.remove("show")}
+["amount","gross","discount"].forEach(id=>$(id).addEventListener("blur",()=>{$(id).value=formatCurrencyField($(id).value)}));
 $("addItem").onclick=()=>itemRow();
 $("saveEntry").onclick=()=>{let amount=num($("amount").value);if(!$("date").value||amount<=0){alert("Informe uma data e um valor maior que zero.");return}let items=[...$("items").children].map(r=>({name:r.querySelectorAll("input")[0].value.trim(),value:num(r.querySelectorAll("input")[1].value)})).filter(i=>i.name);let obj={id:editing||String(Date.now()),date:$("date").value,amount,city:$("city").value.trim(),state:$("state").value.trim().toUpperCase(),gross:num($("gross").value)||amount,discount:num($("discount").value),place:$("place").value.trim(),cat:selectedCat,notes:$("notes").value.trim(),items};if(editing)entries=entries.map(x=>x.id===editing?obj:x);else entries.push(obj);save();closeEditor()};
 $("deleteEntry").onclick=()=>{if(confirm("Excluir esta despesa?")){entries=entries.filter(e=>e.id!==editing);save();closeEditor()}};
