@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#151b2b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Controle de Tempo">
+<title>Controle de Tempo</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+:root{color-scheme:dark;--bg:#101522;--panel:#1a2232;--panel2:#222c3e;--muted:#a7b1c2;--text:#f4f6fb;--green:#20b879;--yellow:#f2b84b;--blue:#4d91e8;--gray:#929baa;--line:#303b50}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 14px calc(28px + env(safe-area-inset-bottom));}
+main{max-width:760px;margin:auto}.top{display:flex;align-items:center;justify-content:space-between;padding:20px 2px 16px}.brand{display:flex;gap:11px;align-items:center;font-weight:750;font-size:19px}.logo{width:42px;height:42px;border-radius:13px;background:#2878c8;display:grid;place-items:center;font-size:23px}.sub{color:var(--muted);font-size:13px}
+.card{background:var(--panel);border:1px solid #263146;border-radius:18px;padding:17px;margin:12px 0}.weekhead{display:flex;justify-content:space-between;align-items:center;gap:8px}.weektitle{font-size:21px;font-weight:750}.nav{display:flex;gap:7px}.iconbtn{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:10px;width:38px;height:36px;font-size:20px}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px}.metric{background:var(--panel2);padding:13px;border-radius:13px}.metric small{display:block;color:var(--muted);font-size:12px}.metric strong{font-size:26px;display:block;margin-top:4px;font-variant-numeric:tabular-nums}
+h2{font-size:17px;margin:0 0 14px}.stack{display:flex;height:22px;overflow:hidden;border-radius:7px;gap:2px;background:#30394a;margin:12px 0}.seg{height:100%;min-width:0}.legend{display:grid;grid-template-columns:1fr 1fr;gap:9px 12px}.legenditem{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px}.dot{width:9px;height:9px;border-radius:3px;display:inline-block;margin-right:7px}.muted{color:var(--muted)}
+.day{padding:11px 0;border-bottom:1px solid var(--line)}.day:last-child{border:0;padding-bottom:0}.daytop{display:flex;align-items:center;justify-content:space-between;gap:10px}.dayname{font-weight:650}.dayhours{font-variant-numeric:tabular-nums;color:var(--muted);font-size:13px}.daybar{height:12px;background:#30394a;border-radius:5px;overflow:hidden;display:flex;margin-top:9px;gap:1px}.empty{height:12px;background:#30394a;border-radius:5px;margin-top:9px}.dayactions{display:flex;gap:8px}.smallbtn{background:transparent;border:0;color:#9eb9e8;padding:4px 0;font-size:13px}
+button{cursor:pointer} .primary{background:#2878c8;border:0;color:white;border-radius:12px;padding:13px 16px;font-weight:700;font-size:15px;width:100%}.secondary{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:11px;padding:10px 12px}
+label{display:block;color:var(--muted);font-size:13px;margin:0 0 6px}input{width:100%;background:#111827;color:var(--text);border:1px solid #3a465b;border-radius:10px;padding:12px;font:inherit;min-height:46px}input:focus{outline:2px solid #4d91e8;border-color:transparent}.fields{display:grid;grid-template-columns:1fr 1fr;gap:11px}.activityrow{display:grid;grid-template-columns:1fr 76px 76px;gap:8px;align-items:center;margin:10px 0}.activityname{font-weight:600}.activityrow input{padding:9px 7px;text-align:center;min-height:43px}.fieldhint{font-size:11px;color:var(--muted);text-align:center;margin-top:3px}.totalrow{display:flex;justify-content:space-between;padding:12px 0;border-top:1px solid var(--line);font-weight:700}.status{font-size:13px;color:var(--muted);line-height:1.45;margin:8px 0 13px}.status.ok{color:#6ee0a9}.status.bad{color:#ffb1a8}.actions{display:flex;gap:8px;flex-wrap:wrap}.actions>*{flex:1}.hidden{display:none!important}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#26364b;color:white;padding:11px 16px;border-radius:12px;box-shadow:0 5px 24px #0008;z-index:5;max-width:90%;text-align:center}.foot{font-size:11px;color:#7f8ba0;text-align:center;padding:16px}
+@media(max-width:390px){.activityrow{grid-template-columns:1fr 65px 65px}.weektitle{font-size:18px}.card{padding:14px}.legend{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<header class="top"><div class="brand"><div class="logo">◷</div><div>Controle de Tempo<div class="sub">Seu tempo, organizado</div></div></div><span class="sub" id="todayLabel"></span></header>
+<section class="card">
+ <div class="weekhead"><div><div class="sub">RESUMO DA SEMANA</div><div class="weektitle" id="weekTitle">—</div></div><div class="nav"><button class="iconbtn" id="prevWeek" aria-label="Semana anterior">‹</button><button class="iconbtn" id="nextWeek" aria-label="Próxima semana">›</button></div></div>
+ <div class="metrics"><div class="metric"><small>Tempo fora de casa</small><strong id="totalOutside">0h</strong></div><div class="metric"><small>Tempo de pregação</small><strong id="totalPreaching">0h</strong></div></div>
+ <h2 style="margin-top:20px">Distribuição do tempo</h2><div class="stack" id="weekStack"></div><div class="legend" id="legend"></div>
+</section>
+<section class="card"><h2>Registros por dia</h2><div id="days"></div></section>
+<section class="card" id="formCard">
+ <div class="weekhead"><h2 id="formTitle">Novo lançamento</h2><button class="smallbtn hidden" id="cancelEdit">Cancelar edição</button></div>
+ <div class="fields">
+  <div><label for="date">Data</label><input id="date" type="date"></div>
+  <div><label for="start">Saída de casa</label><input id="start" type="time" value="07:30"></div>
+  <div><label for="end">Retorno para casa</label><input id="end" type="time" value="18:00"></div>
+ </div>
+ <h2 style="margin-top:20px">Tempo por atividade</h2>
+ <div class="activityrow"><div class="activityname"><span class="dot" style="background:var(--green)"></span>Pregação</div><div><input id="pregH" type="number" min="0" max="23" value="0" aria-label="Pregação horas"><div class="fieldhint">horas</div></div><div><input id="pregM" type="number" min="0" max="59" value="0" aria-label="Pregação minutos"><div class="fieldhint">minutos</div></div></div>
+ <div class="activityrow"><div class="activityname"><span class="dot" style="background:var(--yellow)"></span>Almoço</div><div><input id="lunchH" type="number" min="0" max="23" value="0" aria-label="Almoço horas"><div class="fieldhint">horas</div></div><div><input id="lunchM" type="number" min="0" max="59" value="0" aria-label="Almoço minutos"><div class="fieldhint">minutos</div></div></div>
+ <div class="activityrow"><div class="activityname"><span class="dot" style="background:var(--blue)"></span>Trânsito</div><div><input id="trafficH" type="number" min="0" max="23" value="0" aria-label="Trânsito horas"><div class="fieldhint">horas</div></div><div><input id="trafficM" type="number" min="0" max="59" value="0" aria-label="Trânsito minutos"><div class="fieldhint">minutos</div></div></div>
+ <div class="activityrow"><div class="activityname"><span class="dot" style="background:var(--gray)"></span>Outras atividades</div><div><input id="otherH" type="number" min="0" max="23" value="0" aria-label="Outras atividades horas"><div class="fieldhint">horas</div></div><div><input id="otherM" type="number" min="0" max="59" value="0" aria-label="Outras atividades minutos"><div class="fieldhint">minutos</div></div></div>
+ <div class="totalrow"><span>Tempo fora de casa</span><span id="outsideCalc">10h30</span></div><div class="totalrow" style="border:0;padding-top:0"><span>Total distribuído</span><span id="distributedCalc">0h</span></div>
+ <div class="status" id="validation">Informe os horários e distribua todo o tempo entre as atividades.</div>
+ <button class="primary" id="save">Salvar lançamento</button>
+</section>
+<section class="card"><h2>Dados e backup</h2><p class="status">Os registros ficam salvos neste iPhone. Exporte uma cópia de segurança periodicamente; limpar os dados do navegador pode apagar os lançamentos.</p><div class="actions"><button class="secondary" id="export">Exportar backup</button><button class="secondary" id="csv">Baixar CSV</button><button class="secondary" id="importBtn">Restaurar backup</button><input type="file" id="importFile" accept="application/json" class="hidden"></div></section>
+<div class="foot">Controle de Tempo · dados armazenados localmente neste dispositivo</div>
+</main><div id="toast" class="toast hidden"></div>
+<script>
+const KEY='controleTempo.v1';
+const cats=[{key:'preg',name:'Pregação',color:'#20b879'},{key:'lunch',name:'Almoço',color:'#f2b84b'},{key:'traffic',name:'Trânsito',color:'#4d91e8'},{key:'other',name:'Outras atividades',color:'#929baa'}];
+let records=load(),weekOffset=0,editing=null;
+function load(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch{return {}}}
+function saveStore(){localStorage.setItem(KEY,JSON.stringify(records))}
+function localDate(d=new Date()){return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
+function parseDate(s){const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)}
+function monday(d){const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setDate(x.getDate()-(x.getDay()+6)%7);return x}
+function plusDays(d,n){const x=new Date(d);x.setDate(x.getDate()+n);return x}
+function fmtDate(d){return d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})}
+function fmtMinutes(n){const h=Math.floor(n/60),m=n%60;return h+'h'+(m?String(m).padStart(2,'0'):'')}
+function weekDates(){return Array.from({length:7},(_,i)=>plusDays(monday(plusDays(new Date(),weekOffset*7)),i))}
+function duration(r){let a=r.start.split(':').map(Number),b=r.end.split(':').map(Number);return b[0]*60+b[1]-a[0]*60-a[1]}
+function catTotal(r,k){return (Number(r[k+'H'])||0)*60+(Number(r[k+'M'])||0)}
+function totalCats(r){return cats.reduce((s,c)=>s+catTotal(r,c.key),0)}
+function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.classList.remove('hidden');setTimeout(()=>el.classList.add('hidden'),2600)}
+function render(){
+ const ds=weekDates(),first=ds[0],last=ds[6];
+ document.getElementById('weekTitle').textContent=fmtDate(first)+' – '+fmtDate(last);
+ document.getElementById('todayLabel').textContent=new Date().toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'short'});
+ let week=ds.map(d=>records[localDate(d)]).filter(Boolean),totals=cats.map(c=>week.reduce((s,r)=>s+catTotal(r,c.key),0)),all=totals.reduce((a,b)=>a+b,0),outside=week.reduce((s,r)=>s+duration(r),0);
+ document.getElementById('totalOutside').textContent=fmtMinutes(outside);
+ document.getElementById('totalPreaching').textContent=fmtMinutes(totals[0]);
+ document.getElementById('weekStack').innerHTML=all?cats.map((c,i)=>'<div class="seg" style="background:'+c.color+';width:'+(totals[i]/all*100)+'%"></div>').join(''):'';
+ document.getElementById('legend').innerHTML=cats.map((c,i)=>'<div class="legenditem"><span><i class="dot" style="background:'+c.color+'"></i>'+c.name+'</span><b>'+fmtMinutes(totals[i])+'</b></div>').join('');
+ document.getElementById('days').innerHTML=ds.map((d,i)=>{const key=localDate(d),r=records[key],isToday=key===localDate();if(!r)return '<div class="day"><div class="daytop"><span class="dayname">'+d.toLocaleDateString('pt-BR',{weekday:'long'})+(isToday?' · hoje':'')+'</span><span class="dayhours">Sem lançamento</span></div><div class="empty"></div></div>';const mins=cats.map(c=>catTotal(r,c.key)),sum=mins.reduce((a,b)=>a+b,0);return '<div class="day"><div class="daytop"><span class="dayname">'+d.toLocaleDateString('pt-BR',{weekday:'long'})+(isToday?' · hoje':'')+'</span><span class="dayhours">'+fmtMinutes(duration(r))+' · '+fmtDate(d)+'</span></div><div class="daybar">'+cats.map((c,j)=>'<div class="seg" style="background:'+c.color+';width:'+(sum?mins[j]/sum*100:0)+'%"></div>').join('')+'</div><div class="daytop" style="margin-top:6px"><span class="dayhours">'+cats.map((c,j)=>c.name+': '+fmtMinutes(mins[j])).join(' · ')+'</span><button class="smallbtn" data-edit="'+key+'">Editar</button></div></div>'}).join('');
+ document.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>edit(b.dataset.edit));
+}
+function getVal(id){return Number(document.getElementById(id).value)||0}
+function readForm(){return {date:document.getElementById('date').value,start:document.getElementById('start').value,end:document.getElementById('end').value,pregH:getVal('pregH'),pregM:getVal('pregM'),lunchH:getVal('lunchH'),lunchM:getVal('lunchM'),trafficH:getVal('trafficH'),trafficM:getVal('trafficM'),otherH:getVal('otherH'),otherM:getVal('otherM')}}
+function check(){
+ const r=readForm(),outside=r.start&&r.end?duration(r):0,total=totalCats(r),ok=r.date&&outside>0&&total===outside;
+ document.getElementById('outsideCalc').textContent=outside>0?fmtMinutes(outside):'—';
+ document.getElementById('distributedCalc').textContent=fmtMinutes(total);
+ const el=document.getElementById('validation');el.className='status '+(ok?'ok':'bad');
+ el.textContent=ok?'Tudo certo! A soma das atividades corresponde ao tempo fora de casa.':outside<=0?'Confira os horários de saída e retorno.':total>outside?'As atividades ultrapassam o tempo fora de casa em '+fmtMinutes(total-outside)+'.': 'Ainda faltam '+fmtMinutes(outside-total)+' para distribuir. Ajuste “Outras atividades” se necessário.';
+ document.getElementById('save').disabled=!ok;document.getElementById('save').style.opacity=ok?'1':'.5';
+}
+function clearForm(){editing=null;document.getElementById('formTitle').textContent='Novo lançamento';document.getElementById('cancelEdit').classList.add('hidden');document.getElementById('date').value=localDate();document.getElementById('start').value='07:30';document.getElementById('end').value='18:00';['pregH','pregM','lunchH','lunchM','trafficH','trafficM','otherH','otherM'].forEach(id=>document.getElementById(id).value=0);check()}
+function edit(key){const r=records[key];if(!r)return;editing=key;document.getElementById('formTitle').textContent='Editar lançamento';document.getElementById('cancelEdit').classList.remove('hidden');Object.entries(r).forEach(([k,v])=>{const el=document.getElementById(k);if(el)el.value=v});document.getElementById('formCard').scrollIntoView({behavior:'smooth'});check()}
+document.querySelectorAll('#formCard input').forEach(el=>el.addEventListener('input',check));
+document.getElementById('save').onclick=()=>{const r=readForm();if(!r.date||totalCats(r)!==duration(r)){check();return}records[r.date]=r;saveStore();weekOffset=Math.round((monday(parseDate(r.date))-monday(new Date()))/604800000);clearForm();render();toast('Lançamento salvo!')};
+document.getElementById('cancelEdit').onclick=clearForm;
+document.getElementById('prevWeek').onclick=()=>{weekOffset--;render()};
+document.getElementById('nextWeek').onclick=()=>{if(weekOffset<0){weekOffset++;render()}};
+document.getElementById('export').onclick=()=>download('controle-tempo-backup-'+localDate()+'.json',JSON.stringify({version:1,records},null,2),'application/json');
+document.getElementById('csv').onclick=()=>{const rows=[['Data','Saída','Retorno','Pregação (min)','Almoço (min)','Trânsito (min)','Outras atividades (min)','Total fora (min)']];Object.keys(records).sort().forEach(k=>{const r=records[k];rows.push([k,r.start,r.end,...cats.map(c=>catTotal(r,c.key)),duration(r)])});download('controle-tempo-'+localDate()+'.csv','\ufeff'+rows.map(row=>row.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(';')).join('\n'),'text/csv;charset=utf-8')};
+function download(name,content,type){const a=document.createElement('a'),url=URL.createObjectURL(new Blob([content],{type}));a.href=url;a.download=name;a.click();URL.revokeObjectURL(url)}
+document.getElementById('importBtn').onclick=()=>document.getElementById('importFile').click();
+document.getElementById('importFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const obj=JSON.parse(await f.text()),data=obj.records||obj;if(!data||typeof data!=='object')throw Error();if(!confirm('Restaurar este backup? Os registros atuais com as mesmas datas serão substituídos.'))return;records={...records,...data};saveStore();render();toast('Backup restaurado.')}catch{toast('Não foi possível ler este backup.')}e.target.value=''};
+clearForm();render();
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+</script>
+</body></html>
