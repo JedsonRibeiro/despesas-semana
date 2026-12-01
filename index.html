@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#286b59">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Despesas">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Despesas da Semana</title>
+<style>
+:root{--green:#286b59;--green2:#e5f1ec;--bg:#f2f5f3;--ink:#18231f;--muted:#65736d;--line:#dce4df;--red:#b34235}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{background:white;padding:calc(14px + env(safe-area-inset-top)) 18px 14px;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:3}
+.top{display:flex;align-items:center;justify-content:space-between}.brand{font-size:22px;font-weight:800}.sub{font-size:13px;color:var(--muted);margin-top:3px}
+main{max-width:760px;margin:auto;padding:16px 14px 110px}.summary{background:white;border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px}
+.sumrow{display:flex;justify-content:space-between;align-items:center;gap:10px}.total{font-size:29px;font-weight:800}.muted{color:var(--muted)}.small{font-size:13px}
+.bars{height:9px;background:#e9eeeb;border-radius:9px;overflow:hidden;display:flex;margin:14px 0 10px}.bars span{height:100%}
+.stats{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:20px 3px 10px}.sectionhead h2{font-size:18px;margin:0}
+.week{background:white;border:1px solid var(--line);border-radius:18px;margin-bottom:14px;overflow:hidden}
+.weekhead{padding:15px 16px 12px}.weektitle{font-weight:750;font-size:17px}.weektotal{font-size:23px;font-weight:800}
+.catline{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:9px}
+.entry{border-top:1px solid var(--line);padding:13px 14px;display:grid;grid-template-columns:55px 1fr auto;gap:10px;align-items:center}
+.day{text-align:center;font-weight:700}.day small{display:block;color:var(--muted);font-weight:500}
+.entrytitle{font-weight:750}.entrysub{font-size:13px;color:var(--muted);margin-top:3px}.amount{font-weight:800;white-space:nowrap}
+.expand{grid-column:1/-1;background:#f7f9f8;border-radius:12px;padding:12px;margin-top:4px;font-size:13px;line-height:1.6}
+.itemrow{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed var(--line);padding:4px 0}
+.actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+button,.btn{border:1px solid var(--line);background:white;border-radius:13px;padding:12px 14px;font-size:15px;font-weight:650;color:var(--ink);cursor:pointer}
+button.primary{background:var(--green);color:white;border-color:var(--green)}button.danger{color:var(--red)}
+button:active{transform:scale(.99)}.bottom{position:fixed;bottom:0;left:0;right:0;background:#ffffffed;border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;gap:10px;z-index:4}.bottom button{flex:1;padding:15px 8px}
+label{display:block;font-size:13px;color:var(--muted);font-weight:650;margin:12px 0 5px}
+input,select,textarea{width:100%;padding:13px;border:1px solid var(--line);border-radius:12px;background:#f7f9f8;font:inherit;color:var(--ink)}
+textarea{min-height:65px}.modal{position:fixed;inset:0;background:#0006;z-index:8;display:none;align-items:flex-end}.modal.show{display:flex}.sheet{background:white;width:100%;max-height:92dvh;overflow:auto;border-radius:22px 22px 0 0;padding:20px 18px calc(22px + env(safe-area-inset-bottom));}
+.sheet h2{margin:0 0 12px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.catbtn{padding:10px 4px;font-size:13px}.catbtn.active{border:2px solid var(--green);background:var(--green2)}
+.hidden{display:none!important}.empty{text-align:center;padding:28px 14px;color:var(--muted)}.pill{border-radius:30px;background:var(--green2);color:var(--green);padding:5px 9px;font-size:12px}
+#scanner{width:100%;margin-top:12px}.hint{font-size:12px;color:var(--muted);line-height:1.5;margin-top:8px}
+@media(min-width:600px){.modal{align-items:center;justify-content:center}.sheet{max-width:560px;border-radius:22px}.bottom{max-width:760px;margin:auto;left:50%;transform:translateX(-50%);border-radius:16px 16px 0 0}}
+</style>
+</head>
+<body>
+<header><div class="top"><div><div class="brand">🧾 Despesas da Semana</div><div class="sub" id="headerSub">Seus gastos, organizados de segunda a domingo</div></div><button id="settingsBtn" aria-label="Ajustes">⚙️</button></div></header>
+<main>
+  <section class="summary">
+    <div class="sumrow"><div><div class="muted small" id="periodLabel">Semana atual</div><div class="total" id="grandTotal">R$ 0,00</div></div><span class="pill" id="countPill">0 despesas</span></div>
+    <div class="bars" id="summaryBars"></div>
+    <div class="stats" id="summaryStats"></div>
+  </section>
+  <div class="sectionhead"><h2>Histórico semanal</h2><select id="sortSelect" style="width:auto;padding:9px;font-size:13px"><option value="desc">Mais recentes</option><option value="asc">Mais antigas</option></select></div>
+  <div id="weeks"></div>
+</main>
+<div class="bottom"><button id="manualBtn">＋ Sem nota</button><button class="primary" id="scanBtn">▣ Escanear / importar</button></div>
+
+<div class="modal" id="editModal"><div class="sheet">
+<h2 id="modalTitle">Nova despesa</h2>
+<div class="grid2"><div><label>Data</label><input type="date" id="date"></div><div><label>Valor final (R$)</label><input inputmode="decimal" id="amount" placeholder="0,00"></div></div>
+<div class="grid2"><div><label>Cidade</label><input id="city" placeholder="Ex.: Gravataí"></div><div><label>UF</label><input id="state" maxlength="2" value="RS"></div></div>
+<div class="grid2"><div><label>Valor da nota (R$)</label><input inputmode="decimal" id="gross" placeholder="Opcional"></div><div><label>Desconto (R$)</label><input inputmode="decimal" id="discount" placeholder="0,00"></div></div>
+<label>Local ou descrição</label><input id="place" placeholder="Ex.: Carrefour ou troca de óleo">
+<label>Categoria</label><div class="grid3" id="categoryButtons"></div>
+<label>Itens da nota (opcional)</label><div id="items"></div><button id="addItem" type="button" style="margin-top:8px">＋ Adicionar item</button>
+<label>Observações (opcional)</label><textarea id="notes" placeholder="Detalhes adicionais"></textarea>
+<div class="actions"><button id="cancelEdit">Cancelar</button><button class="primary" id="saveEntry" style="flex:1">Salvar despesa</button></div>
+<button class="danger hidden" id="deleteEntry" style="width:100%;margin-top:10px">Excluir despesa</button>
+</div></div>
+
+<div class="modal" id="importModal"><div class="sheet">
+<h2>Escanear ou importar nota</h2>
+<button class="primary" id="cameraBtn" style="width:100%">📷 Fotografar nota</button>
+<input class="hidden" id="photoInput" type="file" accept="image/*" capture="environment">
+<button id="imagePickBtn" style="width:100%;margin-top:8px">🖼️ Escolher foto</button>
+<input class="hidden" id="imageInput" type="file" accept="image/*">
+<button id="pdfPickBtn" style="width:100%;margin-top:8px">📄 Importar arquivo PDF</button>
+<input class="hidden" id="pdfInput" type="file" accept="application/pdf,.pdf">
+<button id="qrBtn" style="width:100%;margin-top:8px">▦ Ler QR Code com a câmera</button>
+<div id="scanner"></div>
+<div class="hint" id="importHint">PDFs com texto selecionável podem preencher alguns campos automaticamente. Em notas fotografadas ou digitalizadas, confira e complete os dados antes de salvar. A leitura do QR Code identifica o link/chave; a consulta fiscal automática depende de integração adicional.</div>
+<div class="actions"><button id="closeImport" style="width:100%">Fechar</button></div>
+</div></div>
+
+<div class="modal" id="settingsModal"><div class="sheet">
+<h2>Ajustes</h2>
+<label>Ordenação das despesas</label><select id="settingsSort"><option value="desc">Mais recentes primeiro</option><option value="asc">Mais antigas primeiro</option></select>
+<label>Lembrete semanal</label><p class="hint">Configure um lembrete recorrente para domingo às 18h no Calendário do iPhone. Assim, o aviso funciona mesmo quando o aplicativo estiver fechado.</p>
+<button class="primary" id="calendarReminder" style="width:100%">Adicionar lembrete de domingo ao Calendário</button>
+<label>Dados</label><button id="exportBtn" style="width:100%">Exportar despesas em CSV</button>
+<button id="backupBtn" style="width:100%;margin-top:8px">Criar backup completo (JSON)</button>
+<button id="restoreBtn" style="width:100%;margin-top:8px">Restaurar backup JSON</button>
+<input class="hidden" id="restoreInput" type="file" accept="application/json,.json">
+<p class="hint">Os registros ficam armazenados neste navegador/aparelho. Faça exportações periódicas para manter uma cópia de segurança.</p>
+<button id="closeSettings" style="width:100%;margin-top:10px">Fechar</button>
+</div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+<script>
+const CATS=[["🍔","Alim"],["⛽️","Veíc"],["🏠","Resi"],["‼️","Outr"],["🙋‍♂️","Pess"]];
+const COLORS=["#2f915c","#d18b20","#8795aa","#64748b","#a56e9d"];
+let entries=[],editing=null,selectedCat="Alim",scanner=null;
+const DB_NAME="DespesasSemanaDB", STORE="expenses";
+function openDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(DB_NAME,1);req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains(STORE))req.result.createObjectStore(STORE,{keyPath:"id"});};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});}
+async function loadEntries(){try{const db=await openDB();const rows=await new Promise((resolve,reject)=>{const tx=db.transaction(STORE,"readonly");const r=tx.objectStore(STORE).getAll();r.onsuccess=()=>resolve(r.result||[]);r.onerror=()=>reject(r.error);});entries=rows;render();}catch(e){console.error("Falha ao abrir banco local",e);alert("Não foi possível abrir o banco local deste navegador.");}}
+async function persistEntries(){const db=await openDB();await new Promise((resolve,reject)=>{const tx=db.transaction(STORE,"readwrite");const store=tx.objectStore(STORE);store.clear();entries.forEach(e=>store.put(e));tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});}
+
+const $=id=>document.getElementById(id);
+const money=n=>Number(n||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const num=s=>{if(typeof s==="number")return s;let v=String(s||"").trim().replace(/[R$\s]/g,"").replace(/\./g,"").replace(",",".");return parseFloat(v)||0};
+const dateISO=d=>{let x=new Date(d);return new Date(x.getTime()-x.getTimezoneOffset()*60000).toISOString().slice(0,10)};
+const parseDate=s=>{let m=String(s||"").match(/(\d{2})\/(\d{2})\/(\d{4})/);return m?`${m[3]}-${m[2]}-${m[1]}`:dateISO(new Date())};
+function weekStart(iso){let d=new Date(iso+"T12:00:00");let day=(d.getDay()+6)%7;d.setDate(d.getDate()-day);return dateISO(d)}
+function addDays(iso,n){let d=new Date(iso+"T12:00:00");d.setDate(d.getDate()+n);return dateISO(d)}
+function fmt(iso){return new Date(iso+"T12:00:00").toLocaleDateString("pt-BR")}
+function save(){render();persistEntries().catch(e=>{console.error(e);alert("Atenção: não foi possível gravar os dados no aparelho.");});}
+function render(){
+ let now=dateISO(new Date()),wk=weekStart(now),current=entries.filter(e=>weekStart(e.date)===wk),total=current.reduce((s,e)=>s+e.amount,0);
+ $("periodLabel").textContent=`Semana ${fmt(wk)} – ${fmt(addDays(wk,6))}`;$("grandTotal").textContent=money(total);$("countPill").textContent=`${current.length} ${current.length===1?"despesa":"despesas"}`;
+ let cats=CATS.map(c=>current.filter(e=>e.cat===c[1]).reduce((s,e)=>s+e.amount,0));$("summaryBars").innerHTML=cats.map((v,i)=>`<span style="width:${total?100*v/total:0}%;background:${COLORS[i]}"></span>`).join("");
+ $("summaryStats").innerHTML=CATS.map((c,i)=>`${c[0]} ${c[1]} <b>${money(cats[i])}</b>`).join(" · ");
+ let groups={};entries.forEach(e=>(groups[weekStart(e.date)]??=[]).push(e));let keys=Object.keys(groups).sort((a,b)=>$("sortSelect").value==="desc"?b.localeCompare(a):a.localeCompare(b));
+ $("weeks").innerHTML=keys.length?keys.map(k=>{let list=groups[k].sort((a,b)=>$("sortSelect").value==="desc"?b.date.localeCompare(a.date):a.date.localeCompare(b.date));let sum=list.reduce((s,e)=>s+e.amount,0);let totals=CATS.map(c=>list.filter(e=>e.cat===c[1]).reduce((s,e)=>s+e.amount,0));return `<section class="week"><div class="weekhead"><div class="sumrow"><div><div class="weektitle">${fmt(k)} – ${fmt(addDays(k,6))}</div><div class="muted small">${list.length} ${list.length===1?"despesa":"despesas"}</div></div><div class="weektotal">${money(sum)}</div></div><div class="bars">${totals.map((v,i)=>`<span style="width:${sum?100*v/sum:0}%;background:${COLORS[i]}"></span>`).join("")}</div><div class="catline">${CATS.map((c,i)=>`${c[0]} ${c[1]} <b>${money(totals[i])}</b>`).join("　")}</div></div>${list.map(e=>entryHTML(e)).join("")}</section>`}).join(""):`<div class="empty">Nenhuma despesa registrada ainda.<br>Use “Escanear / importar” ou “Sem nota” para começar.</div>`;
+ document.querySelectorAll("[data-entry]").forEach(el=>el.addEventListener("click",()=>toggleEntry(el.dataset.entry)));
+}
+function entryHTML(e){let d=new Date(e.date+"T12:00:00"),wd=d.toLocaleDateString("pt-BR",{weekday:"short"}).replace(".","").toUpperCase();return `<div class="entry" data-entry="${e.id}"><div class="day">${d.getDate()}/${d.getMonth()+1}<small>${wd}</small></div><div><div class="entrytitle">${esc(e.city||"")} ${esc(e.state||"")}</div><div class="entrysub">${catIcon(e.cat)} ${esc(e.cat)} · ${esc(e.place||"Sem descrição")}</div></div><div class="amount">${money(e.amount)}</div><div class="expand hidden" id="detail-${e.id}"><div><b>Local:</b> ${esc(e.place||"—")}</div><div><b>Data:</b> ${fmt(e.date)}</div><div><b>Valor da nota:</b> ${money(e.gross||e.amount)} ${e.discount?` · <b>Desconto:</b> ${money(e.discount)}`:""}</div>${e.notes?`<div><b>Observação:</b> ${esc(e.notes)}</div>`:""}${(e.items||[]).length?`<div style="margin-top:7px"><b>Itens</b>${e.items.map(i=>`<div class="itemrow"><span>${esc(i.name)}</span><b>${money(i.value)}</b></div>`).join("")}</div>`:""}<div class="actions"><button onclick="event.stopPropagation();editEntry('${e.id}')">Editar</button></div></div></div>`}
+function catIcon(c){return (CATS.find(x=>x[1]===c)||CATS[3])[0]}
+function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function toggleEntry(id){$("detail-"+id)?.classList.toggle("hidden")}
+function setCats(){ $("categoryButtons").innerHTML=CATS.map(c=>`<button type="button" class="catbtn ${selectedCat===c[1]?"active":""}" data-cat="${c[1]}">${c[0]}<br>${c[1]}</button>`).join("");document.querySelectorAll("[data-cat]").forEach(b=>b.onclick=()=>{selectedCat=b.dataset.cat;setCats()})}
+function itemRow(name="",value=""){let d=document.createElement("div");d.className="grid2";d.style.marginTop="6px";d.innerHTML=`<input placeholder="Primeiro nome do item" value="${esc(name)}"><div style="display:flex;gap:5px"><input inputmode="decimal" placeholder="Valor" value="${value}"><button type="button" class="danger">×</button></div>`;d.querySelector("button").onclick=()=>d.remove();$("items").append(d)}
+function openEditor(e=null){editing=e?.id||null;selectedCat=e?.cat||"Alim";$("modalTitle").textContent=e?"Editar despesa":"Nova despesa";$("date").value=e?.date||dateISO(new Date());["amount","gross","discount","city","state","place","notes"].forEach(k=>$(k).value=e?.[k]??(k==="state"?"RS":""));$("items").innerHTML="";(e?.items||[]).forEach(i=>itemRow(i.name,i.value));setCats();$("deleteEntry").classList.toggle("hidden",!e);$("editModal").classList.add("show")}
+function editEntry(id){openEditor(entries.find(e=>e.id===id))}
+function closeEditor(){$("editModal").classList.remove("show")}
+$("addItem").onclick=()=>itemRow();
+$("saveEntry").onclick=()=>{let amount=num($("amount").value);if(!$("date").value||amount<=0){alert("Informe uma data e um valor maior que zero.");return}let items=[...$("items").children].map(r=>({name:r.querySelectorAll("input")[0].value.trim(),value:num(r.querySelectorAll("input")[1].value)})).filter(i=>i.name);let obj={id:editing||String(Date.now()),date:$("date").value,amount,city:$("city").value.trim(),state:$("state").value.trim().toUpperCase(),gross:num($("gross").value)||amount,discount:num($("discount").value),place:$("place").value.trim(),cat:selectedCat,notes:$("notes").value.trim(),items};if(editing)entries=entries.map(x=>x.id===editing?obj:x);else entries.push(obj);save();closeEditor()};
+$("deleteEntry").onclick=()=>{if(confirm("Excluir esta despesa?")){entries=entries.filter(e=>e.id!==editing);save();closeEditor()}};
+$("manualBtn").onclick=()=>openEditor();$("cancelEdit").onclick=closeEditor;
+$("scanBtn").onclick=()=>$("importModal").classList.add("show");$("closeImport").onclick=()=>{stopScanner();$("importModal").classList.remove("show")};
+$("cameraBtn").onclick=()=>$("photoInput").click();$("imagePickBtn").onclick=()=>$("imageInput").click();$("pdfPickBtn").onclick=()=>$("pdfInput").click();
+$("photoInput").onchange=$("imageInput").onchange=e=>{let f=e.target.files[0];if(f){openEditor();$("place").value=$("place").value||f.name.replace(/\.[^.]+$/,"");$("importHint").textContent="Foto selecionada. Preencha ou confira os dados reconhecidos antes de salvar. OCR de imagens será integrado na próxima etapa.";}e.target.value=""};
+$("pdfInput").onchange=async e=>{let f=e.target.files[0];if(!f)return;try{if(!window.pdfjsLib)throw Error("Biblioteca PDF indisponível");pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";let pdf=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise,txt="";for(let p=1;p<=pdf.numPages;p++){let page=await pdf.getPage(p),c=await page.getTextContent();txt+=c.items.map(x=>x.str).join(" ")+" "}let date=(txt.match(/\d{2}\/\d{2}\/\d{4}/)||[])[0],moneyMatches=[...txt.matchAll(/(?:R\$\s*)?(\d{1,3}(?:\.\d{3})*,\d{2})/g)].map(m=>num(m[1]));let total=moneyMatches.length?Math.max(...moneyMatches):0;let city=(txt.match(/,\s*([A-ZÁÉÍÓÚÃÕÇ ]+),\s*(RS|SC|PR)\b/)||[]);openEditor();if(date)$("date").value=parseDate(date);if(total)$("amount").value=total.toFixed(2).replace(".",",");if(city.length){$("city").value=city[1].trim();$("state").value=city[2]}$("place").value=txt.slice(0,90).trim()||f.name;$("gross").value=$("amount").value;$("importHint").textContent="Texto do PDF lido. Confira os campos e complete a categoria e os itens antes de salvar.";}catch(err){alert("Não consegui ler o texto deste PDF. Se for uma digitalização/foto, será necessário OCR ou preenchimento manual.");}e.target.value=""};
+$("qrBtn").onclick=async()=>{if(!window.Html5Qrcode){alert("Leitor QR indisponível. Verifique a conexão com a internet.");return}try{scanner=new Html5Qrcode("scanner");await scanner.start({facingMode:"environment"},{fps:10,qrbox:{width:230,height:230}},async decoded=>{stopScanner();$("importHint").textContent="QR Code lido: "+decoded;let key=(decoded.match(/\d{44}/)||[])[0];openEditor();if(key)$("notes").value="Chave de acesso NFC-e: "+key;$("place").value=$("place").value||"Nota fiscal via QR Code";});}catch(e){alert("Não foi possível abrir a câmera. Autorize o acesso à câmera nas configurações do Safari e use o app em endereço HTTPS.")}};
+async function stopScanner(){if(scanner){try{await scanner.stop();scanner.clear()}catch(e){}scanner=null}}
+$("sortSelect").onchange=render;$("settingsBtn").onclick=()=>$("settingsModal").classList.add("show");$("closeSettings").onclick=()=>$("settingsModal").classList.remove("show");$("settingsSort").onchange=e=>{$("sortSelect").value=e.target.value;render()};
+$("calendarReminder").onclick=()=>{let nextSunday=(()=>{let d=new Date();d.setDate(d.getDate()+((7-d.getDay())%7||7));return dateISO(d).replaceAll("-","")})();let ics=`BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Despesas da Semana//PT-BR\r\nBEGIN:VEVENT\r\nUID:despesas-semanais-${Date.now()}@local\r\nDTSTART;TZID=America/Sao_Paulo:${nextSunday}T180000\r\nDTEND;TZID=America/Sao_Paulo:20261206T181500\r\nRRULE:FREQ=WEEKLY;BYDAY=SU\r\nSUMMARY:Fechar despesas da semana\r\nDESCRIPTION:Confira e organize as despesas da semana no aplicativo Despesas da Semana.\r\nBEGIN:VALARM\r\nTRIGGER:-PT0M\r\nACTION:DISPLAY\r\nDESCRIPTION:Fechar despesas da semana\r\nEND:VALARM\r\nEND:VEVENT\r\nEND:VCALENDAR`;download("lembrete-despesas.ics",ics,"text/calendar");alert("Arquivo do lembrete criado. Abra-o no iPhone e adicione ao Calendário. Confirme a data/hora e o alerta.")};
+function download(name,data,type){let a=document.createElement("a"),u=URL.createObjectURL(new Blob([data],{type}));a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+$("backupBtn").onclick=()=>download("backup-despesas-semana.json",JSON.stringify({version:1,createdAt:new Date().toISOString(),entries},null,2),"application/json");
+$("restoreBtn").onclick=()=>$("restoreInput").click();
+$("restoreInput").onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let data=JSON.parse(await f.text());if(!Array.isArray(data.entries))throw Error("Arquivo inválido");if(confirm("Restaurar substituirá os registros atuais. Deseja continuar?")){entries=data.entries;await persistEntries();render();alert("Backup restaurado.");}}catch(err){alert("Não foi possível restaurar este arquivo.");}e.target.value="";};
+$("exportBtn").onclick=()=>{let rows=[["data","cidade","UF","valor","categoria","local","itens"],...entries.map(e=>[e.date,e.city,e.state,e.amount,e.cat,e.place,(e.items||[]).map(i=>`${i.name}: ${i.value}`).join("; ")])];download("despesas-semanais.csv","\ufeff"+rows.map(r=>r.map(x=>`"${String(x??"").replace(/"/g,'""')}"`).join(";")).join("\n"),"text/csv");};
+if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+loadEntries();
+</script>
+</body></html>

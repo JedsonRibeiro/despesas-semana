@@ -1,0 +1,30 @@
+# Despesas da Semana — PWA para iPhone
+
+## Recursos nesta primeira versão
+- Cadastro manual de despesas sem nota.
+- Categorias: 🍔 Alim, ⛽️ Veíc, 🏠 Resi, ‼️ Outr, 🙋‍♂️ Pess.
+- Organização por semanas de segunda a domingo.
+- Resumo semanal e ordenação por data.
+- Detalhes expansíveis, itens e valores.
+- Edição e exclusão.
+- Importação de PDF com extração inicial de texto selecionável (conferir os dados).
+- Captura e seleção de fotos (OCR automático ainda não implementado).
+- Leitura de QR Code pela câmera (requer HTTPS, permissão de câmera e conexão para carregar a biblioteca).
+- Exportação CSV e backup/restauração JSON.
+- Banco local IndexedDB e cache básico offline.
+- Arquivo .ics para adicionar lembrete recorrente aos domingos no Calendário.
+
+## Limitações
+- Ainda não há sincronização automática com iCloud/CloudKit.
+- OCR de fotos e PDFs digitalizados não está implementado.
+- Leitura do QR identifica o conteúdo, mas não consulta automaticamente a NFC-e.
+- A instalação PWA exige hospedagem HTTPS e abertura pelo Safari.
+- A primeira abertura exige internet para carregar as bibliotecas de PDF e QR; depois os arquivos essenciais ficam em cache. Algumas funções dependem da internet.
+- IndexedDB pode ser removido pelo iOS em situações de pressão de armazenamento ou se dados do site forem apagados. Use o backup JSON regularmente.
+- Notificações semanais são configuradas adicionando o arquivo .ics ao Calendário do iPhone; o alerta depende das permissões do Calendário.
+
+## Instalação
+1. Publique todos os arquivos desta pasta em um endereço HTTPS.
+2. No iPhone, abra o endereço no Safari.
+3. Toque em Compartilhar > Adicionar à Tela de Início.
+4. Abra pelo ícone instalado.
