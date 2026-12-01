@@ -48,7 +48,7 @@ label{display:block;font-size:12px;color:var(--muted);font-weight:650;margin:12p
 input,select,textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:12px;background:#f7f9f8;font:inherit;color:var(--ink)}
 textarea{min-height:65px}.modal{position:fixed;inset:0;background:#0006;z-index:8;display:none;align-items:flex-end}.modal.show{display:flex}.sheet{background:white;width:100%;max-height:92dvh;overflow:auto;border-radius:22px 22px 0 0;padding:20px 18px calc(22px + env(safe-area-inset-bottom));}
 .sheet h2{margin:0 0 12px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.catbtn{padding:10px 4px;font-size:13px}.catbtn.active{border:2px solid var(--green);background:var(--green2)}
+.catbtn{padding:7px 1px;font-size:11px;white-space:nowrap;display:flex;align-items:center;justify-content:center;gap:3px}.catbtn.active{border:2px solid var(--green);background:var(--green2)}.edit-actions{display:flex;gap:7px;flex-wrap:nowrap;margin-top:14px}.edit-actions button{flex:1;min-width:0;padding:10px 3px;font-size:12px;white-space:nowrap}.sheet label{margin-top:8px}.sheet input{padding:9px}.sheet .grid2{gap:8px}
 .hidden{display:none!important}.empty{text-align:center;padding:28px 14px;color:var(--muted)}.pill{border-radius:30px;background:var(--green2);color:var(--green);padding:5px 9px;font-size:12px}
 #scanner{width:100%;margin-top:12px}.hint{font-size:12px;color:var(--muted);line-height:1.5;margin-top:8px}
 @media(min-width:600px){.modal{align-items:center;justify-content:center}.sheet{max-width:560px;border-radius:22px}.bottom{max-width:760px;margin:auto;left:50%;transform:translateX(-50%);border-radius:16px 16px 0 0}}
@@ -81,11 +81,9 @@ textarea{min-height:65px}.modal{position:fixed;inset:0;background:#0006;z-index:
 <div class="grid2"><div><label>Cidade</label><input id="city" placeholder="Ex.: Gravataí"></div><div><label>UF</label><input id="state" maxlength="2" value="RS"></div></div>
 <div class="grid2"><div><label>Valor da nota (R$)</label><input inputmode="decimal" id="gross" placeholder="Opcional"></div><div><label>Desconto (R$)</label><input inputmode="decimal" id="discount" placeholder="0,00"></div></div>
 <label>Local ou descrição</label><input id="place" placeholder="Ex.: Carrefour ou troca de óleo">
-<label>Categoria</label><div class="grid3" id="categoryButtons"></div>
-<label>Itens da nota (opcional)</label><div id="items"></div><button id="addItem" type="button" style="margin-top:8px">＋ Adicionar item</button>
-<label>Observações (opcional)</label><textarea id="notes" placeholder="Detalhes adicionais"></textarea>
-<div class="actions"><button id="cancelEdit">Cancelar</button><button class="primary" id="saveEntry" style="flex:1">Salvar despesa</button></div>
-<button class="danger hidden" id="deleteEntry" style="width:100%;margin-top:10px">Excluir despesa</button>
+<label style="margin-top:8px">Categoria</label><div class="grid3" id="categoryButtons" style="grid-template-columns:repeat(5,minmax(0,1fr));gap:5px"></div>
+<div id="items" class="hidden"></div><button id="addItem" type="button" class="hidden">＋ Adicionar item</button><textarea id="notes" class="hidden"></textarea>
+<div class="actions edit-actions"><button id="cancelEdit">Cancelar</button><button class="primary" id="saveEntry">Salvar</button><button class="danger hidden" id="deleteEntry">Excluir</button></div>
 </div></div>
 
 <div class="modal" id="importModal"><div class="sheet">
@@ -150,7 +148,7 @@ function entryHTML(e){let d=new Date(e.date+"T12:00:00"),wd=d.toLocaleDateString
 function catIcon(c){return (CATS.find(x=>x[1]===c)||CATS[3])[0]}
 function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function toggleEntry(id){$("detail-"+id)?.classList.toggle("hidden")}
-function setCats(){ $("categoryButtons").innerHTML=CATS.map(c=>`<button type="button" class="catbtn ${selectedCat===c[1]?"active":""}" data-cat="${c[1]}">${c[0]}<br>${c[1]}</button>`).join("");document.querySelectorAll("[data-cat]").forEach(b=>b.onclick=()=>{selectedCat=b.dataset.cat;setCats()})}
+function setCats(){ $("categoryButtons").innerHTML=CATS.map(c=>`<button type="button" class="catbtn ${selectedCat===c[1]?"active":""}" data-cat="${c[1]}"><span>${c[0]}</span><span>${c[1]}</span></button>`).join("");document.querySelectorAll("[data-cat]").forEach(b=>b.onclick=()=>{selectedCat=b.dataset.cat;setCats()})}
 function itemRow(name="",value=""){let d=document.createElement("div");d.className="grid2";d.style.marginTop="6px";d.innerHTML=`<input placeholder="Primeiro nome do item" value="${esc(name)}"><div style="display:flex;gap:5px"><input inputmode="decimal" placeholder="Valor" value="${value}"><button type="button" class="danger">×</button></div>`;d.querySelector("button").onclick=()=>d.remove();$("items").append(d)}
 function openEditor(e=null){editing=e?.id||null;selectedCat=e?.cat||"Alim";$("modalTitle").textContent=e?"Editar despesa":"Nova despesa";$("date").value=e?.date||dateISO(new Date());["amount","gross","discount","city","state","place","notes"].forEach(k=>$(k).value=e?.[k]??(k==="state"?"RS":""));$("items").innerHTML="";(e?.items||[]).forEach(i=>itemRow(i.name,i.value));setCats();$("deleteEntry").classList.toggle("hidden",!e);$("editModal").classList.add("show")}
 function editEntry(id){openEditor(entries.find(e=>e.id===id))}
