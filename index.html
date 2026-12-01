@@ -12,34 +12,43 @@
 <title>Despesas da Semana</title>
 <style>
 :root{--green:#286b59;--green2:#e5f1ec;--bg:#f2f5f3;--ink:#18231f;--muted:#65736d;--line:#dce4df;--red:#b34235}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-header{background:white;padding:calc(14px + env(safe-area-inset-top)) 18px 14px;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:3}
-.top{display:flex;align-items:center;justify-content:space-between}.brand{font-size:22px;font-weight:800}.sub{font-size:13px;color:var(--muted);margin-top:3px}
-main{max-width:760px;margin:auto;padding:16px 14px 110px}.summary{background:white;border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px}
-.sumrow{display:flex;justify-content:space-between;align-items:center;gap:10px}.total{font-size:29px;font-weight:800}.muted{color:var(--muted)}.small{font-size:13px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:15px}
+header{background:white;padding:calc(11px + env(safe-area-inset-top)) 15px 11px;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:3}
+.top{display:flex;align-items:center;justify-content:space-between} .brand{font-size:19px;font-weight:800}.sub{font-size:13px;color:var(--muted);margin-top:3px}
+main{max-width:760px;margin:auto;padding:12px 12px 100px}.summary{background:white;border:1px solid var(--line);border-radius:16px;padding:13px;margin-bottom:12px}
+.sumrow{display:flex;justify-content:space-between;align-items:center;gap:10px} .total{font-size:25px;font-weight:800}.muted{color:var(--muted)}.small{font-size:13px}
 .bars{height:9px;background:#e9eeeb;border-radius:9px;overflow:hidden;display:flex;margin:14px 0 10px}.bars span{height:100%}
 .stats{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
-.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:20px 3px 10px}.sectionhead h2{font-size:18px;margin:0}
+.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:20px 3px 10px}.sectionhead h2{font-size:16px;margin:0}
 .week{background:white;border:1px solid var(--line);border-radius:18px;margin-bottom:14px;overflow:hidden}
-.weekhead{padding:15px 16px 12px}.weektitle{font-weight:750;font-size:17px}.weektotal{font-size:23px;font-weight:800}
+.weekhead{padding:12px 13px 10px}.weektitle{font-weight:750;font-size:15px}.weektotal{font-size:20px;font-weight:800}
 .catline{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:9px}
-.entry{border-top:1px solid var(--line);padding:13px 14px;display:grid;grid-template-columns:55px 1fr auto;gap:10px;align-items:center}
+ .entry{border-top:1px solid var(--line);padding:10px 12px;display:grid;grid-template-columns:55px 1fr auto;gap:10px;align-items:center}
 .day{text-align:center;font-weight:700}.day small{display:block;color:var(--muted);font-weight:500}
-.entrytitle{font-weight:750}.entrysub{font-size:13px;color:var(--muted);margin-top:3px}.amount{font-weight:800;white-space:nowrap}
+.entrytitle{font-weight:750;font-size:14px}.entrysub{font-size:12px;color:var(--muted);margin-top:3px}.amount{font-weight:800;font-size:14px;white-space:nowrap}
 .expand{grid-column:1/-1;background:#f7f9f8;border-radius:12px;padding:12px;margin-top:4px;font-size:13px;line-height:1.6}
 .itemrow{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed var(--line);padding:4px 0}
 .actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
-button,.btn{border:1px solid var(--line);background:white;border-radius:13px;padding:12px 14px;font-size:15px;font-weight:650;color:var(--ink);cursor:pointer}
+button,.btn{border:1px solid var(--line);background:white;border-radius:12px;padding:10px 12px;font-size:14px;font-weight:650;color:var(--ink);cursor:pointer}
 button.primary{background:var(--green);color:white;border-color:var(--green)}button.danger{color:var(--red)}
-button:active{transform:scale(.99)}.bottom{position:fixed;bottom:0;left:0;right:0;background:#ffffffed;border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;gap:10px;z-index:4}.bottom button{flex:1;padding:15px 8px}
-label{display:block;font-size:13px;color:var(--muted);font-weight:650;margin:12px 0 5px}
-input,select,textarea{width:100%;padding:13px;border:1px solid var(--line);border-radius:12px;background:#f7f9f8;font:inherit;color:var(--ink)}
+button:active{transform:scale(.99)}.bottom{position:fixed;bottom:0;left:0;right:0;background:#ffffffed;border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;gap:10px;z-index:4}.bottom button{flex:1;padding:13px 8px;font-size:14px}
+label{display:block;font-size:12px;color:var(--muted);font-weight:650;margin:12px 0 5px}
+input,select,textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:12px;background:#f7f9f8;font:inherit;color:var(--ink)}
 textarea{min-height:65px}.modal{position:fixed;inset:0;background:#0006;z-index:8;display:none;align-items:flex-end}.modal.show{display:flex}.sheet{background:white;width:100%;max-height:92dvh;overflow:auto;border-radius:22px 22px 0 0;padding:20px 18px calc(22px + env(safe-area-inset-bottom));}
 .sheet h2{margin:0 0 12px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .catbtn{padding:10px 4px;font-size:13px}.catbtn.active{border:2px solid var(--green);background:var(--green2)}
 .hidden{display:none!important}.empty{text-align:center;padding:28px 14px;color:var(--muted)}.pill{border-radius:30px;background:var(--green2);color:var(--green);padding:5px 9px;font-size:12px}
 #scanner{width:100%;margin-top:12px}.hint{font-size:12px;color:var(--muted);line-height:1.5;margin-top:8px}
 @media(min-width:600px){.modal{align-items:center;justify-content:center}.sheet{max-width:560px;border-radius:22px}.bottom{max-width:760px;margin:auto;left:50%;transform:translateX(-50%);border-radius:16px 16px 0 0}}
+
+@media(max-width:390px){
+ .brand{font-size:18px}
+ .total{font-size:23px}
+ .stats{font-size:12px;gap:8px}
+ .catline{font-size:12px;gap:8px}
+ .entry{grid-template-columns:48px 1fr auto;gap:8px}
+ .weektotal{font-size:19px}
+}
 </style>
 </head>
 <body>
