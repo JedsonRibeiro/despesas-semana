@@ -1,0 +1,11 @@
+{
+  "name": "Controle de Tempo",
+  "short_name": "Tempo",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#101522",
+  "theme_color": "#151b2b",
+  "description": "Controle semanal de tempo fora de casa e atividades.",
+  "icons": [{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}
