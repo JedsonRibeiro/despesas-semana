@@ -3,114 +3,195 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#151b2b">
+<meta name="theme-color" content="#f5f3ef">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Controle de Tempo">
 <title>Controle de Tempo</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <style>
-:root{color-scheme:dark;--bg:#101522;--panel:#1a2232;--panel2:#222c3e;--muted:#a7b1c2;--text:#f4f6fb;--green:#20b879;--yellow:#f2b84b;--blue:#4d91e8;--gray:#929baa;--line:#303b50}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 14px calc(28px + env(safe-area-inset-bottom));}
-main{max-width:760px;margin:auto}.top{display:flex;align-items:center;justify-content:space-between;padding:20px 2px 16px}.brand{display:flex;gap:11px;align-items:center;font-weight:750;font-size:19px}.logo{width:42px;height:42px;border-radius:13px;background:#2878c8;display:grid;place-items:center;font-size:23px}.sub{color:var(--muted);font-size:13px}
-.card{background:var(--panel);border:1px solid #263146;border-radius:18px;padding:17px;margin:12px 0}.weekhead{display:flex;justify-content:space-between;align-items:center;gap:8px}.weektitle{font-size:21px;font-weight:750}.nav{display:flex;gap:7px}.iconbtn{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:10px;width:38px;height:36px;font-size:20px}
-.metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px}.metric{background:var(--panel2);padding:13px;border-radius:13px}.metric small{display:block;color:var(--muted);font-size:12px}.metric strong{font-size:26px;display:block;margin-top:4px;font-variant-numeric:tabular-nums}
-h2{font-size:17px;margin:0 0 14px}.stack{display:flex;height:22px;overflow:hidden;border-radius:7px;gap:2px;background:#30394a;margin:12px 0}.seg{height:100%;min-width:0}.legend{display:grid;grid-template-columns:1fr 1fr;gap:9px 12px}.legenditem{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px}.dot{width:9px;height:9px;border-radius:3px;display:inline-block;margin-right:7px}.muted{color:var(--muted)}
-.day{padding:15px 0;border-bottom:1px solid var(--line)}.day:last-child{border:0;padding-bottom:0}.daytop{display:flex;align-items:center;justify-content:space-between;gap:10px}.dayname{font-weight:750;font-size:16px;text-transform:capitalize}.dayhours{font-variant-numeric:tabular-nums;color:var(--muted);font-size:13px}.daybar{height:20px;background:#30394a;border-radius:6px;overflow:hidden;display:flex;margin-top:11px;gap:2px}.empty{height:20px;background:#30394a;border-radius:6px;margin-top:11px}.daystats{display:grid;grid-template-columns:1fr 1fr;gap:7px 12px;margin-top:10px}.daystat{display:flex;align-items:center;justify-content:space-between;font-size:12px;gap:6px}.daystat span{color:var(--muted)}.daystat b{font-variant-numeric:tabular-nums}.smallbtn{background:transparent;border:0;color:#9eb9e8;padding:4px 0;font-size:13px}
-button{cursor:pointer} .primary{background:#2878c8;border:0;color:white;border-radius:12px;padding:13px 16px;font-weight:700;font-size:15px;width:100%}.secondary{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:11px;padding:10px 12px}
-label{display:block;color:var(--muted);font-size:13px;margin:0 0 6px}input{width:100%;background:#111827;color:var(--text);border:1px solid #3a465b;border-radius:10px;padding:12px;font:inherit;min-height:46px}input:focus{outline:2px solid #4d91e8;border-color:transparent}.fields{display:grid;grid-template-columns:1fr 1fr;gap:11px}.activityrow{display:grid;grid-template-columns:1fr 76px 76px;gap:8px;align-items:center;margin:10px 0}.activityname{font-weight:600}.activityrow input{padding:9px 7px;text-align:center;min-height:43px}.fieldhint{font-size:11px;color:var(--muted);text-align:center;margin-top:3px}.totalrow{display:flex;justify-content:space-between;padding:12px 0;border-top:1px solid var(--line);font-weight:700}.status{font-size:13px;color:var(--muted);line-height:1.45;margin:8px 0 13px}.status.ok{color:#6ee0a9}.status.bad{color:#ffb1a8}.actions{display:flex;gap:8px;flex-wrap:wrap}.actions>*{flex:1}.hidden{display:none!important}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#26364b;color:white;padding:11px 16px;border-radius:12px;box-shadow:0 5px 24px #0008;z-index:5;max-width:90%;text-align:center}.foot{font-size:11px;color:#7f8ba0;text-align:center;padding:16px}
-@media(max-width:390px){.activityrow{grid-template-columns:1fr 65px 65px}.weektitle{font-size:18px}.card{padding:14px}.legend{grid-template-columns:1fr}}
+:root{color-scheme:light;--bg:#f6f5f2;--card:#fff;--ink:#242424;--muted:#77766f;--line:#e8e5df;--green:#86b98c;--yellow:#f5cc70;--blue:#8bb6e8;--gray:#b7b9bb;--purple:#bd8be0;--dark:#343434}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 14px calc(86px + env(safe-area-inset-bottom))}
+main{max-width:620px;margin:auto}.top{display:flex;align-items:center;justify-content:center;gap:10px;padding:20px 0 15px;font-size:20px;font-weight:800}.clock{font-size:25px}.switch{display:grid;grid-template-columns:1fr 1fr;background:#ebe9e4;border-radius:14px;padding:4px;margin-bottom:17px}.switch button{border:0;background:transparent;border-radius:11px;padding:11px;font-size:15px;color:#555}.switch button.active{background:#343434;color:white;font-weight:700;box-shadow:0 2px 5px #0002}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:15px;margin:12px 0;box-shadow:0 2px 5px #00000008}.heading{display:flex;align-items:center;justify-content:space-between;gap:10px}.title{font-size:20px;font-weight:800}.muted{color:var(--muted)}.tiny{font-size:12px;color:var(--muted)}.monthnav,.weeknav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:13px 0}.monthnav strong{font-size:20px}.arrow{border:1px solid var(--line);background:white;border-radius:12px;width:40px;height:38px;font-size:23px;color:#333}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}.metric{background:#faf9f7;border:1px solid var(--line);border-radius:14px;padding:12px}.metric small{display:block;color:var(--muted);font-size:12px}.metric strong{display:block;font-size:24px;margin-top:4px;font-variant-numeric:tabular-nums}.goal{margin-top:10px;padding:12px;border:1px solid var(--line);border-radius:14px;background:#fcfbf9}.goalhead{display:flex;justify-content:space-between;gap:8px;font-weight:700}.progress{height:10px;border-radius:20px;background:#eceae6;overflow:hidden;margin-top:9px}.progress span{display:block;height:100%;background:var(--green);border-radius:20px}.progressline{display:flex;justify-content:space-between;margin-top:5px;font-size:12px;color:var(--muted)}
+.day{padding:12px 0;border-bottom:1px solid var(--line)}.day:last-child{border-bottom:0;padding-bottom:0}.day.routine{background:#fcfaf5;margin:0 -7px;padding:12px 7px;border-radius:12px}.daytop{display:flex;align-items:center;justify-content:space-between;gap:8px}.dayname{font-weight:750;text-transform:capitalize}.daytotal{font-size:13px;font-weight:700;white-space:nowrap}.bar{height:16px;border-radius:30px;background:#eeece8;display:flex;overflow:hidden;gap:2px;margin-top:8px}.seg{height:100%;min-width:0}.daybottom{display:flex;justify-content:flex-end;margin-top:5px}.linkbtn{border:0;background:transparent;color:#5e7862;font-weight:650;padding:4px 0}.emptyrow{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:13px;margin-top:7px}
+.avgtitle{font-size:17px;font-weight:800;margin-bottom:9px}.averages{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}.avg{background:#faf9f7;border:1px solid var(--line);border-radius:11px;padding:8px 4px;text-align:center;min-width:0}.avgname{font-size:10px;color:#666;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.avgval{font-weight:800;font-size:14px;margin-top:4px;font-variant-numeric:tabular-nums}
+.monthweek{display:grid;grid-template-columns:minmax(72px,1fr) 1.5fr auto 16px;gap:8px;align-items:center;padding:13px 2px;border-bottom:1px solid var(--line)}.monthweek:last-child{border-bottom:0}.weeklabel{font-weight:800}.weekrange{font-size:12px;color:var(--muted);margin-top:3px}.monthbar{height:13px;background:#eeece8;border-radius:20px;display:flex;overflow:hidden;gap:2px}.weekresult{text-align:right;white-space:nowrap}.weekresult small{display:block;color:var(--muted);font-size:11px}.weekresult b{font-size:17px}.chev{font-size:22px;color:#666}.monthfoot{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:center;background:#faf9f7;border-radius:15px;padding:14px;margin-top:16px}.monthfoot>div+div{border-left:1px solid var(--line);padding-left:12px}.footlabel{font-size:12px;color:var(--muted);line-height:1.25}.footvalue{font-size:23px;font-weight:800;margin-top:4px;white-space:nowrap}.percent{font-size:13px;font-weight:600;color:var(--muted)}
+button{cursor:pointer;font:inherit}.primary{width:100%;border:0;border-radius:13px;background:#343434;color:#fff;font-weight:750;padding:14px}.secondary{border:1px solid var(--line);background:#fff;color:#333;border-radius:11px;padding:10px 12px}.bottomnav{position:fixed;bottom:0;left:0;right:0;background:#ffffffed;backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:9px 14px calc(8px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr 1fr;z-index:4}.bottomnav button{border:0;background:transparent;color:#777;padding:4px;font-size:12px}.bottomnav button.active{color:#222;font-weight:800}.navicon{font-size:20px;display:block;margin-bottom:2px}
+.screen{display:none}.screen.active{display:block}.formhead{display:flex;align-items:center;justify-content:space-between;margin:12px 0 18px}.formhead h2{margin:0;font-size:21px}.back{border:1px solid var(--line);background:white;border-radius:11px;padding:8px 12px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field label{display:block;font-size:12px;color:var(--muted);margin:0 0 6px}.field input{width:100%;min-height:46px;border:1px solid var(--line);border-radius:11px;padding:10px;background:#fff;color:#222;font:inherit}.sectiontitle{font-weight:800;font-size:17px;margin:20px 0 10px}.totalbox{display:flex;justify-content:space-between;align-items:center;background:#fff4df;border-radius:13px;padding:13px;margin-top:14px;font-weight:700}.activity{display:grid;grid-template-columns:minmax(0,1fr) 38px 88px 38px;align-items:center;gap:6px;padding:9px 0;border-bottom:1px solid var(--line)}.activityname{display:flex;align-items:center;gap:8px;font-weight:650;font-size:14px}.swatch{width:12px;height:12px;border-radius:4px;flex:none}.step{width:36px;height:36px;border:1px solid var(--line);background:#fff;border-radius:10px;font-size:20px}.timeval{font-weight:750;text-align:center;font-variant-numeric:tabular-nums}.homeval{background:#faf9f7;border:1px solid var(--line);border-radius:10px;padding:9px 3px}.checkbox{background:#edf6e9;border-radius:14px;padding:13px;margin:16px 0;color:#315b35}.checktitle{font-weight:800;font-size:17px}.status{font-size:12px;color:var(--muted);margin-top:5px}.danger{width:100%;margin-top:14px;border:1px solid #f0dddd;color:#c74438;background:white;border-radius:12px;padding:12px;font-weight:700}.hidden{display:none!important}.toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#333;color:white;padding:11px 15px;border-radius:12px;z-index:8;max-width:90%;font-size:13px}
+.backup{display:flex;gap:8px;flex-wrap:wrap}.backup button{flex:1}
+@media(max-width:390px){body{padding-left:10px;padding-right:10px}.card{padding:12px}.metric strong{font-size:21px}.averages{gap:3px}.avgname{font-size:9px}.avgval{font-size:12px}.monthweek{grid-template-columns:65px 1fr auto 12px;gap:5px}.weekresult b{font-size:15px}.footvalue{font-size:19px}.activity{grid-template-columns:minmax(0,1fr) 32px 78px 32px;gap:4px}.step{width:31px;height:34px}.activityname{font-size:12px}}
 </style>
 </head>
 <body>
 <main>
-<header class="top"><div class="brand"><div class="logo">◷</div><div>Controle de Tempo<div class="sub">Seu tempo, organizado</div></div></div><span class="sub" id="todayLabel"></span></header>
-<section class="card">
- <div class="weekhead"><div><div class="sub">RESUMO DA SEMANA</div><div class="weektitle" id="weekTitle">—</div></div><div class="nav"><button class="iconbtn" id="prevWeek" aria-label="Semana anterior">‹</button><button class="iconbtn" id="nextWeek" aria-label="Próxima semana">›</button></div></div>
- <div class="metrics"><div class="metric"><small>Tempo fora de casa</small><strong id="totalOutside">0h</strong></div><div class="metric"><small>Tempo de pregação</small><strong id="totalPreaching">0h</strong></div></div>
- <h2 style="margin-top:20px">Distribuição do tempo</h2><div class="stack" id="weekStack"></div><div class="legend" id="legend"></div>
+<header class="top"><span class="clock">◷</span><span>Controle de Tempo</span></header>
+
+<section id="weekScreen" class="screen active">
+ <div class="switch"><button class="active" id="tabWeek">Semana</button><button id="tabMonth">Mês</button></div>
+ <div class="weeknav"><button class="arrow" id="prevWeek" aria-label="Semana anterior">‹</button><div style="text-align:center"><div class="title" id="weekTitle">—</div><div class="tiny">Segunda a domingo</div></div><button class="arrow" id="nextWeek" aria-label="Próxima semana">›</button></div>
+ <section class="card">
+  <div class="metrics">
+   <div class="metric"><small>Média fora de casa<br>(dias com registro)</small><strong id="avgOutside">—</strong></div>
+   <div class="metric"><small>Pregação na semana</small><strong id="weekPreaching">0h00</strong></div>
+  </div>
+  <div class="goal"><div class="goalhead"><span>Meta semanal de pregação</span><span>13h00</span></div><div class="progress"><span id="goalBar" style="width:0%"></span></div><div class="progressline"><span id="goalDone">0h00</span><span id="goalPct">0%</span></div></div>
+ </section>
+ <section class="card"><div class="heading"><h2 style="margin:0">Registros por dia</h2><span class="tiny">Toque para lançar ou editar</span></div><div id="days"></div></section>
+ <section class="card"><div class="avgtitle">Média da semana <span class="tiny" style="font-weight:400">(por dia com registro)</span></div><div class="averages" id="averages"></div></section>
 </section>
-<section class="card"><h2>Registros por dia</h2><div id="days"></div></section>
-<section class="card" id="formCard">
- <div class="weekhead"><h2 id="formTitle">Novo lançamento</h2><button class="smallbtn hidden" id="cancelEdit">Cancelar edição</button></div>
- <div class="fields">
-  <div><label for="date">Data</label><input id="date" type="date"></div>
-  <div><label for="start">Saída de casa</label><input id="start" type="time" value="07:30"></div>
-  <div><label for="end">Retorno para casa</label><input id="end" type="time" value="18:00"></div>
- </div>
- <h2 style="margin-top:20px">Tempo por atividade</h2>
- <div class="activityrow"><div class="activityname"><span class="dot" style="background:var(--green)"></span>Pregação</div><div><input id="pregH" type="number" min="0" max="23" value="0" aria-label="Pregação horas"><div class="fieldhint">horas</div></div><div><input id="pregM" type="number" min="0" max="59" value="0" aria-label="Pregação minutos"><div class="fieldhint">minutos</div></div></div>
- <div class="activityrow"><div class="activityname"><span class="dot" style="background:var(--yellow)"></span>Almoço</div><div><input id="lunchH" type="number" min="0" max="23" value="0" aria-label="Almoço horas"><div class="fieldhint">horas</div></div><div><input id="lunchM" type="number" min="0" max="59" value="0" aria-label="Almoço minutos"><div class="fieldhint">minutos</div></div></div>
- <div class="activityrow"><div class="activityname"><span class="dot" style="background:var(--blue)"></span>Trânsito</div><div><input id="trafficH" type="number" min="0" max="23" value="0" aria-label="Trânsito horas"><div class="fieldhint">horas</div></div><div><input id="trafficM" type="number" min="0" max="59" value="0" aria-label="Trânsito minutos"><div class="fieldhint">minutos</div></div></div>
- <div class="activityrow"><div class="activityname"><span class="dot" style="background:var(--gray)"></span>Outras atividades</div><div><input id="otherH" type="number" min="0" max="23" value="0" aria-label="Outras atividades horas"><div class="fieldhint">horas</div></div><div><input id="otherM" type="number" min="0" max="59" value="0" aria-label="Outras atividades minutos"><div class="fieldhint">minutos</div></div></div>
- <div class="totalrow"><span>Tempo fora de casa</span><span id="outsideCalc">10h30</span></div><div class="totalrow" style="border:0;padding-top:0"><span>Total distribuído</span><span id="distributedCalc">0h</span></div>
- <div class="status" id="validation">Informe os horários e distribua todo o tempo entre as atividades.</div>
- <button class="primary" id="save">Salvar lançamento</button>
+
+<section id="monthScreen" class="screen">
+ <div class="switch"><button id="tabWeek2">Semana</button><button class="active" id="tabMonth2">Mês</button></div>
+ <div class="monthnav"><button class="arrow" id="prevMonth" aria-label="Mês anterior">‹</button><strong id="monthTitle">—</strong><button class="arrow" id="nextMonth" aria-label="Próximo mês">›</button></div>
+ <section class="card"><div id="monthWeeks"></div><div class="monthfoot">
+  <div><div class="footlabel">Média mensal<br>de pregação</div><div class="footvalue" id="monthAvgPreach">—</div><div class="percent" id="monthAvgPct">—</div></div>
+  <div><div class="footlabel">Total de horas<br>fora de casa</div><div class="footvalue" id="monthOutside">—</div></div>
+ </div></section>
 </section>
-<section class="card"><h2>Dados e backup</h2><p class="status">Os registros ficam salvos neste iPhone. Exporte uma cópia de segurança periodicamente; limpar os dados do navegador pode apagar os lançamentos.</p><div class="actions"><button class="secondary" id="export">Exportar backup</button><button class="secondary" id="csv">Baixar CSV</button><button class="secondary" id="importBtn">Restaurar backup</button><input type="file" id="importFile" accept="application/json" class="hidden"></div></section>
-<div class="foot">Controle de Tempo · dados armazenados localmente neste dispositivo</div>
-</main><div id="toast" class="toast hidden"></div>
+
+<section id="editScreen" class="screen">
+ <div class="formhead"><button class="back" id="backFromEdit">‹ Voltar</button><div style="text-align:center"><h2 id="formTitle">Novo lançamento</h2><div class="tiny" id="formDateLabel"></div></div><button class="back" id="saveRecord" style="background:#343434;color:white;font-weight:700">Salvar</button></div>
+ <section class="card">
+  <div class="sectiontitle" style="margin-top:0">Horário fora de casa</div>
+  <div class="fields">
+   <div class="field"><label for="date">Data</label><input id="date" type="date"></div>
+   <div class="field"><label for="start">Saída</label><input id="start" type="time" value="07:30"></div>
+   <div class="field"><label for="end">Retorno</label><input id="end" type="time" value="18:00"></div>
+   <div class="field"><label>Tempo fora de casa</label><div class="timeval homeval" id="outsideCalc">10h30</div></div>
+  </div>
+  <div class="sectiontitle">Distribuição do tempo</div>
+  <div id="activityRows"></div>
+  <div class="totalbox"><span>Total do dia</span><strong id="dayTotal">24h00</strong></div>
+  <div class="checkbox"><div class="checktitle" id="validationTitle">Distribuição completa</div><div class="status" id="validationText">Em casa é calculado automaticamente a partir das 24 horas do dia.</div></div>
+  <button class="primary" id="saveRecordBottom">Salvar lançamento</button>
+  <button class="danger hidden" id="deleteRecord">Excluir registro</button>
+ </section>
+</section>
+
+<section class="card" id="backupCard">
+ <div class="heading"><h2 style="margin:0">Dados e backup</h2><span class="tiny">Somente neste aparelho</span></div>
+ <p class="tiny" style="line-height:1.5">Seus lançamentos ficam armazenados neste navegador. Exporte um backup de tempos em tempos para não perder seus registros.</p>
+ <div class="backup"><button class="secondary" id="exportBtn">Exportar backup</button><button class="secondary" id="importBtn">Restaurar</button></div>
+ <input type="file" id="importFile" accept="application/json" class="hidden">
+</section>
+<div class="tiny" style="text-align:center;padding:10px 0 18px">Controle de Tempo · dados locais e uso offline</div>
+</main>
+
+<nav class="bottomnav" id="bottomNav"><button class="active" id="navWeek"><span class="navicon">⌂</span>Semana</button><button id="navMonth"><span class="navicon">▦</span>Mês</button></nav>
+<div id="toast" class="toast hidden"></div>
+
 <script>
-const KEY='controleTempo.v1';
-const cats=[{key:'preg',name:'Pregação',color:'#20b879'},{key:'lunch',name:'Almoço',color:'#f2b84b'},{key:'traffic',name:'Trânsito',color:'#4d91e8'},{key:'other',name:'Outras atividades',color:'#929baa'}];
-let records=load(),weekOffset=0,editing=null;
-function load(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch{return {}}}
+const KEY='controleTempo.v1',GOAL=780;
+const cats=[{key:'preg',name:'Pregação',color:'#86b98c'},{key:'lunch',name:'Almoço',color:'#f5cc70'},{key:'traffic',name:'Trânsito',color:'#8bb6e8'},{key:'other',name:'Outras',color:'#b7b9bb'},{key:'home',name:'Em casa',color:'#bd8be0'}];
+let records=load(),weekOffset=0,monthOffset=0,editing=null,returnScreen='week';
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY)||'{}');return d&&typeof d==='object'?d:{}}catch{return {}}}
 function saveStore(){localStorage.setItem(KEY,JSON.stringify(records))}
 function localDate(d=new Date()){return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
 function parseDate(s){const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)}
 function monday(d){const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setDate(x.getDate()-(x.getDay()+6)%7);return x}
 function plusDays(d,n){const x=new Date(d);x.setDate(x.getDate()+n);return x}
 function fmtDate(d){return d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})}
-function fmtMinutes(n){const h=Math.floor(n/60),m=n%60;return h+'h'+(m?String(m).padStart(2,'0'):'')}
+function fmtMinutes(n){n=Math.max(0,Math.round(n||0));const h=Math.floor(n/60),m=n%60;return h+'h'+String(m).padStart(2,'0')}
+function monthName(d){return d.toLocaleDateString('pt-BR',{month:'long',year:'numeric'})}
 function weekDates(){return Array.from({length:7},(_,i)=>plusDays(monday(plusDays(new Date(),weekOffset*7)),i))}
-function duration(r){let a=r.start.split(':').map(Number),b=r.end.split(':').map(Number);return b[0]*60+b[1]-a[0]*60-a[1]}
+function duration(r){if(!r||!r.start||!r.end)return 0;let [ah,am]=r.start.split(':').map(Number),[bh,bm]=r.end.split(':').map(Number);let n=bh*60+bm-(ah*60+am);return n<0?n+1440:n}
 function catTotal(r,k){return (Number(r[k+'H'])||0)*60+(Number(r[k+'M'])||0)}
-function totalCats(r){return cats.reduce((s,c)=>s+catTotal(r,c.key),0)}
-function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.classList.remove('hidden');setTimeout(()=>el.classList.add('hidden'),2600)}
-function render(){
- const ds=weekDates(),first=ds[0],last=ds[6],focusDays=ds.slice(2);
- document.getElementById('weekTitle').textContent=fmtDate(first)+' – '+fmtDate(last);
- document.getElementById('todayLabel').textContent=new Date().toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'short'});
- const week=focusDays.map(d=>records[localDate(d)]).filter(Boolean);
- const totals=cats.map(c=>week.reduce((sum,r)=>sum+catTotal(r,c.key),0));
- const all=totals.reduce((a,b)=>a+b,0),outside=week.reduce((sum,r)=>sum+duration(r),0);
- document.getElementById('totalOutside').textContent=fmtMinutes(outside);
- document.getElementById('totalPreaching').textContent=fmtMinutes(totals[0]);
- document.getElementById('weekStack').innerHTML=all?cats.map((c,i)=>'<div class="seg" style="background:'+c.color+';width:'+(totals[i]/all*100)+'%"></div>').join(''):'';
- document.getElementById('legend').innerHTML=cats.map((c,i)=>'<div class="legenditem"><span><i class="dot" style="background:'+c.color+'"></i>'+c.name+'</span><b>'+fmtMinutes(totals[i])+'</b></div>').join('');
- document.getElementById('days').innerHTML=focusDays.map(d=>{
-  const key=localDate(d),r=records[key],isToday=key===localDate(),dayName=d.toLocaleDateString('pt-BR',{weekday:'long'});
-  if(!r)return '<div class="day"><div class="daytop"><span class="dayname">'+dayName+(isToday?' · hoje':'')+'</span><span class="dayhours">Sem registro</span></div><div class="empty"></div><div class="sub" style="margin-top:7px">Nenhum tempo lançado neste dia</div></div>';
-  const mins=cats.map(c=>catTotal(r,c.key)),sum=mins.reduce((a,b)=>a+b,0);
-  const stats=cats.map((c,i)=>'<div class="daystat"><span><i class="dot" style="background:'+c.color+'"></i>'+c.name+'</span><b>'+fmtMinutes(mins[i])+'</b></div>').join('');
-  return '<div class="day"><div class="daytop"><span class="dayname">'+dayName+(isToday?' · hoje':'')+'</span><span class="dayhours">'+fmtMinutes(duration(r))+' fora</span></div><div class="daybar">'+cats.map((c,j)=>'<div class="seg" style="background:'+c.color+';width:'+(sum?mins[j]/sum*100:0)+'%"></div>').join('')+'</div><div class="daystats">'+stats+'</div><div class="daytop" style="margin-top:7px;justify-content:flex-end"><button class="smallbtn" data-edit="'+key+'">Editar lançamento</button></div></div>';
+function outsideCats(r){return ['preg','lunch','traffic','other'].reduce((s,k)=>s+catTotal(r,k),0)}
+function homeMinutes(r){return Math.max(0,1440-duration(r))}
+function dayValue(r,k){return k==='home'?homeMinutes(r):catTotal(r,k)}
+function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.classList.remove('hidden');setTimeout(()=>el.classList.add('hidden'),2400)}
+function showScreen(which){['week','month','edit'].forEach(s=>document.getElementById(s+'Screen').classList.toggle('active',s===which));document.getElementById('bottomNav').classList.toggle('hidden',which==='edit');document.getElementById('backupCard').classList.toggle('hidden',which==='edit');if(which==='week'||which==='month'){document.getElementById('navWeek').classList.toggle('active',which==='week');document.getElementById('navMonth').classList.toggle('active',which==='month');document.getElementById('tabWeek').classList.toggle('active',which==='week');document.getElementById('tabMonth').classList.toggle('active',which==='month');document.getElementById('tabWeek2').classList.toggle('active',which==='week');document.getElementById('tabMonth2').classList.toggle('active',which==='month')}}
+function renderWeek(){
+ const ds=weekDates(),first=ds[0],last=ds[6];document.getElementById('weekTitle').textContent=fmtDate(first)+' – '+fmtDate(last);
+ const list=ds.map(d=>({date:localDate(d),r:records[localDate(d)]})).filter(x=>x.r);
+ const n=list.length,avgOutside=n?Math.round(list.reduce((s,x)=>s+duration(x.r),0)/n):0;
+ const preach=list.reduce((s,x)=>s+catTotal(x.r,'preg'),0);
+ document.getElementById('avgOutside').textContent=n?fmtMinutes(avgOutside):'—';
+ document.getElementById('weekPreaching').textContent=fmtMinutes(preach);
+ document.getElementById('goalDone').textContent=fmtMinutes(preach);
+ document.getElementById('goalPct').textContent=Math.round(preach/GOAL*100)+'%';
+ document.getElementById('goalBar').style.width=Math.min(100,preach/GOAL*100)+'%';
+ const averages=cats.map(c=>n?Math.round(list.reduce((s,x)=>s+dayValue(x.r,c.key),0)/n):0);
+ document.getElementById('averages').innerHTML=cats.map((c,i)=>'<div class="avg"><div class="avgname"><span class="swatch" style="display:inline-block;background:'+c.color+';vertical-align:middle"></span> '+c.name+'</div><div class="avgval">'+(n?fmtMinutes(averages[i]):'—')+'</div></div>').join('');
+ document.getElementById('days').innerHTML=ds.map(d=>{
+  const key=localDate(d),r=records[key],dow=d.getDay(),routine=dow>=3&&dow<=0,dayName=d.toLocaleDateString('pt-BR',{weekday:'short'}).replace('.','');
+  if(!r)return '<div class="day '+(routine?'routine':'')+'"><div class="daytop"><span class="dayname">'+dayName+' · '+fmtDate(d)+'</span><span class="emptyrow">Sem registro <button class="linkbtn" data-new="'+key+'">+ Lançar</button></span></div></div>';
+  const mins=cats.map(c=>dayValue(r,c.key)),sum=1440;
+  const bars=cats.map((c,i)=>'<div class="seg" style="background:'+c.color+';width:'+(mins[i]/sum*100)+'%"></div>').join('');
+  return '<div class="day '+(routine?'routine':'')+'"><div class="daytop"><span class="dayname">'+dayName+' · '+fmtDate(d)+'</span><span class="daytotal">'+fmtMinutes(duration(r))+' fora</span></div><div class="bar">'+bars+'</div><div class="daybottom"><button class="linkbtn" data-edit="'+key+'">Editar lançamento ›</button></div></div>';
  }).join('');
- document.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>edit(b.dataset.edit));
+ document.querySelectorAll('[data-new]').forEach(b=>b.onclick=()=>openEditor(b.dataset.new,false,'week'));
+ document.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>openEditor(b.dataset.edit,true,'week'));
 }
-function getVal(id){return Number(document.getElementById(id).value)||0}
-function readForm(){return {date:document.getElementById('date').value,start:document.getElementById('start').value,end:document.getElementById('end').value,pregH:getVal('pregH'),pregM:getVal('pregM'),lunchH:getVal('lunchH'),lunchM:getVal('lunchM'),trafficH:getVal('trafficH'),trafficM:getVal('trafficM'),otherH:getVal('otherH'),otherM:getVal('otherM')}}
-function check(){
- const r=readForm(),outside=r.start&&r.end?duration(r):0,total=totalCats(r),ok=r.date&&outside>0&&total===outside;
- document.getElementById('outsideCalc').textContent=outside>0?fmtMinutes(outside):'—';
- document.getElementById('distributedCalc').textContent=fmtMinutes(total);
- const el=document.getElementById('validation');el.className='status '+(ok?'ok':'bad');
- el.textContent=ok?'Tudo certo! A soma das atividades corresponde ao tempo fora de casa.':outside<=0?'Confira os horários de saída e retorno.':total>outside?'As atividades ultrapassam o tempo fora de casa em '+fmtMinutes(total-outside)+'.': 'Ainda faltam '+fmtMinutes(outside-total)+' para distribuir. Ajuste “Outras atividades” se necessário.';
- document.getElementById('save').disabled=!ok;document.getElementById('save').style.opacity=ok?'1':'.5';
+function monthWeeks(date){
+ const y=date.getFullYear(),m=date.getMonth(),first=new Date(y,m,1),last=new Date(y,m+1,0),start=monday(first),out=[];
+ for(let w=new Date(start);w<=last;w=plusDays(w,7)){
+  const mon=new Date(w),sun=plusDays(mon,6),from=mon<first?first:mon,to=sun>last?last:sun;
+  const dates=[];for(let d=new Date(from);d<=to;d=plusDays(d,1))dates.push(localDate(d));
+  const rs=dates.map(k=>records[k]).filter(Boolean),preach=rs.reduce((s,r)=>s+catTotal(r,'preg'),0),outside=rs.reduce((s,r)=>s+duration(r),0);
+  out.push({from,to,dates,rs,preach,outside});
+ }
+ return out;
 }
-function clearForm(){editing=null;document.getElementById('formTitle').textContent='Novo lançamento';document.getElementById('cancelEdit').classList.add('hidden');document.getElementById('date').value=localDate();document.getElementById('start').value='07:30';document.getElementById('end').value='18:00';['pregH','pregM','lunchH','lunchM','trafficH','trafficM','otherH','otherM'].forEach(id=>document.getElementById(id).value=0);check()}
-function edit(key){const r=records[key];if(!r)return;editing=key;document.getElementById('formTitle').textContent='Editar lançamento';document.getElementById('cancelEdit').classList.remove('hidden');Object.entries(r).forEach(([k,v])=>{const el=document.getElementById(k);if(el)el.value=v});document.getElementById('formCard').scrollIntoView({behavior:'smooth'});check()}
-document.querySelectorAll('#formCard input').forEach(el=>el.addEventListener('input',check));
-document.getElementById('save').onclick=()=>{const r=readForm();if(!r.date||totalCats(r)!==duration(r)){check();return}records[r.date]=r;saveStore();weekOffset=Math.round((monday(parseDate(r.date))-monday(new Date()))/604800000);clearForm();render();toast('Lançamento salvo!')};
-document.getElementById('cancelEdit').onclick=clearForm;
-document.getElementById('prevWeek').onclick=()=>{weekOffset--;render()};
-document.getElementById('nextWeek').onclick=()=>{if(weekOffset<0){weekOffset++;render()}};
-document.getElementById('export').onclick=()=>download('controle-tempo-backup-'+localDate()+'.json',JSON.stringify({version:1,records},null,2),'application/json');
-document.getElementById('csv').onclick=()=>{const rows=[['Data','Saída','Retorno','Pregação (min)','Almoço (min)','Trânsito (min)','Outras atividades (min)','Total fora (min)']];Object.keys(records).sort().forEach(k=>{const r=records[k];rows.push([k,r.start,r.end,...cats.map(c=>catTotal(r,c.key)),duration(r)])});download('controle-tempo-'+localDate()+'.csv','\ufeff'+rows.map(row=>row.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(';')).join('\n'),'text/csv;charset=utf-8')};
-function download(name,content,type){const a=document.createElement('a'),url=URL.createObjectURL(new Blob([content],{type}));a.href=url;a.download=name;a.click();URL.revokeObjectURL(url)}
+function renderMonth(){
+ const shown=new Date(new Date().getFullYear(),new Date().getMonth()+monthOffset,1);document.getElementById('monthTitle').textContent=monthName(shown);
+ const weeks=monthWeeks(shown),sumOutside=weeks.reduce((s,w)=>s+w.outside,0),validWeeks=weeks.filter(w=>w.rs.length),avg=validWeeks.length?Math.round(weeks.reduce((s,w)=>s+w.preach,0)/validWeeks.length):0;
+ document.getElementById('monthWeeks').innerHTML=weeks.map((w,i)=>{
+  const pct=Math.round(w.preach/GOAL*100),mins=[w.preach,...['lunch','traffic','other'].map(k=>w.rs.reduce((s,r)=>s+catTotal(r,k),0)),w.rs.reduce((s,r)=>s+homeMinutes(r),0)];
+  const colors=[cats[0].color,cats[1].color,cats[2].color,cats[3].color,cats[4].color],den=mins.reduce((a,b)=>a+b,0)||1;
+  const bar=mins.map((v,j)=>'<div class="seg" style="background:'+colors[j]+';width:'+(v/den*100)+'%"></div>').join('');
+  return '<div class="monthweek" data-monthweek="'+i+'"><div><div class="weeklabel">Semana '+(i+1)+'</div><div class="weekrange">'+fmtDate(w.from)+' – '+fmtDate(w.to)+'</div></div><div class="monthbar">'+bar+'</div><div class="weekresult"><small>Pregação</small><b>'+fmtMinutes(w.preach)+'</b><small>'+pct+'%</small></div><span class="chev">›</span></div>';
+ }).join('');
+ document.querySelectorAll('[data-monthweek]').forEach(el=>el.onclick=()=>{const w=weeks[Number(el.dataset.monthweek)],target=w.dates.find(k=>records[k])||w.dates[0];weekOffset=Math.round((monday(parseDate(target))-monday(new Date()))/604800000);renderWeek();showScreen('week')});
+ document.getElementById('monthAvgPreach').textContent=validWeeks.length?fmtMinutes(avg):'—';
+ document.getElementById('monthAvgPct').textContent=validWeeks.length?Math.round(avg/GOAL*100)+'% da meta semanal':'Sem registros';
+ document.getElementById('monthOutside').textContent=fmtMinutes(sumOutside);
+}
+function openEditor(key,isEdit,from){editing=isEdit?key:null;returnScreen=from;const r=isEdit?records[key]:null;
+ document.getElementById('formTitle').textContent=isEdit?'Editar registro':'Novo lançamento';
+ document.getElementById('date').value=key;
+ document.getElementById('start').value=r?.start||'07:30';document.getElementById('end').value=r?.end||'18:00';
+ ['preg','lunch','traffic','other'].forEach(k=>{document.getElementById(k+'H').value=r?.[k+'H']??0;document.getElementById(k+'M').value=r?.[k+'M']??0});
+ document.getElementById('deleteRecord').classList.toggle('hidden',!isEdit);
+ document.getElementById('formDateLabel').textContent=parseDate(key).toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'long'});
+ renderActivityRows();checkForm();showScreen('edit');window.scrollTo(0,0);
+}
+function renderActivityRows(){
+ document.getElementById('activityRows').innerHTML=[{key:'preg',name:'Pregação',color:cats[0].color},{key:'lunch',name:'Almoço',color:cats[1].color},{key:'traffic',name:'Trânsito',color:cats[2].color},{key:'other',name:'Outras atividades',color:cats[3].color}].map(c=>'<div class="activity"><div class="activityname"><span class="swatch" style="background:'+c.color+'"></span>'+c.name+'</div><button class="step" data-step="-1" data-key="'+c.key+'">−</button><div class="timeval" id="'+c.key+'Value">0h00</div><button class="step" data-step="1" data-key="'+c.key+'">+</button></div>').join('')+'<div class="activity"><div class="activityname"><span class="swatch" style="background:'+cats[4].color+'"></span>Em casa</div><div></div><div class="timeval homeval" id="homeValue">—</div><div></div></div>';
+ document.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>{const k=b.dataset.key,delta=Number(b.dataset.step)*15,total=catTotal(readForm(),k),next=Math.max(0,Math.min(1440,total+delta));document.getElementById(k+'H').value=Math.floor(next/60);document.getElementById(k+'M').value=next%60;checkForm()});
+}
+function getNum(id){return Number(document.getElementById(id).value)||0}
+function readForm(){const r={date:document.getElementById('date').value,start:document.getElementById('start').value,end:document.getElementById('end').value};['preg','lunch','traffic','other'].forEach(k=>{r[k+'H']=getNum(k+'H');r[k+'M']=getNum(k+'M')});return r}
+function checkForm(){
+ const r=readForm(),out=duration(r),distributed=outsideCats(r),home=1440-out,valid=!!r.date&&!!r.start&&!!r.end&&out>0&&distributed===out;
+ document.getElementById('outsideCalc').textContent=out?fmtMinutes(out):'—';document.getElementById('dayTotal').textContent='24h00';
+ ['preg','lunch','traffic','other'].forEach(k=>document.getElementById(k+'Value').textContent=fmtMinutes(catTotal(r,k)));
+ document.getElementById('homeValue').textContent=fmtMinutes(home);
+ document.getElementById('validationTitle').textContent=valid?'Distribuição completa':'Ajuste a distribuição';
+ document.getElementById('validationText').textContent=valid?'24h00 distribuídas: '+fmtMinutes(out)+' fora de casa e '+fmtMinutes(home)+' em casa.':distributed>out?'As atividades ultrapassam o tempo fora de casa em '+fmtMinutes(distributed-out)+'.':'Faltam '+fmtMinutes(out-distributed)+' para distribuir entre as atividades fora de casa.';
+ document.getElementById('saveRecord').disabled=!valid;document.getElementById('saveRecordBottom').disabled=!valid;document.getElementById('saveRecord').style.opacity=valid?'1':'.5';document.getElementById('saveRecordBottom').style.opacity=valid?'1':'.5';
+}
+function saveRecord(){
+ const r=readForm(),out=duration(r);if(!r.date||!r.start||!r.end||out<=0||outsideCats(r)!==out){checkForm();return}
+ records[r.date]=r;saveStore();weekOffset=Math.round((monday(parseDate(r.date))-monday(new Date()))/604800000);monthOffset=(parseDate(r.date).getFullYear()-new Date().getFullYear())*12+parseDate(r.date).getMonth()-new Date().getMonth();
+ renderWeek();renderMonth();showScreen(returnScreen);toast('Lançamento salvo!');
+}
+function download(name,content,type){const a=document.createElement('a'),url=URL.createObjectURL(new Blob([content],{type}));a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+document.getElementById('tabWeek').onclick=()=>showScreen('week');document.getElementById('tabWeek2').onclick=()=>showScreen('week');document.getElementById('tabMonth').onclick=()=>{renderMonth();showScreen('month')};document.getElementById('tabMonth2').onclick=()=>{renderMonth();showScreen('month')};
+document.getElementById('navWeek').onclick=()=>showScreen('week');document.getElementById('navMonth').onclick=()=>{renderMonth();showScreen('month')};
+document.getElementById('prevWeek').onclick=()=>{weekOffset--;renderWeek()};document.getElementById('nextWeek').onclick=()=>{if(weekOffset<0){weekOffset++;renderWeek()}};
+document.getElementById('prevMonth').onclick=()=>{monthOffset--;renderMonth()};document.getElementById('nextMonth').onclick=()=>{monthOffset++;renderMonth()};
+document.getElementById('backFromEdit').onclick=()=>{renderWeek();renderMonth();showScreen(returnScreen)};
+['date','start','end','pregH','pregM','lunchH','lunchM','trafficH','trafficM','otherH','otherM'].forEach(id=>document.getElementById(id).addEventListener('input',()=>{if(id==='date')document.getElementById('formDateLabel').textContent=parseDate(document.getElementById('date').value).toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'long'});checkForm()}));
+document.getElementById('saveRecord').onclick=saveRecord;document.getElementById('saveRecordBottom').onclick=saveRecord;
+document.getElementById('deleteRecord').onclick=()=>{if(!editing)return;if(confirm('Excluir o lançamento deste dia?')){delete records[editing];saveStore();renderWeek();renderMonth();showScreen(returnScreen);toast('Registro excluído.')}};
+document.getElementById('exportBtn').onclick=()=>download('controle-tempo-backup-'+localDate()+'.json',JSON.stringify({version:2,records},null,2),'application/json');
 document.getElementById('importBtn').onclick=()=>document.getElementById('importFile').click();
-document.getElementById('importFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const obj=JSON.parse(await f.text()),data=obj.records||obj;if(!data||typeof data!=='object')throw Error();if(!confirm('Restaurar este backup? Os registros atuais com as mesmas datas serão substituídos.'))return;records={...records,...data};saveStore();render();toast('Backup restaurado.')}catch{toast('Não foi possível ler este backup.')}e.target.value=''};
-clearForm();render();
+document.getElementById('importFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const obj=JSON.parse(await f.text()),data=obj.records||obj;if(!data||typeof data!=='object')throw Error();if(confirm('Restaurar backup? Registros com a mesma data serão substituídos.')){records={...records,...data};saveStore();renderWeek();renderMonth();toast('Backup restaurado.')}}catch{toast('Não foi possível ler o backup.')}e.target.value=''};
+renderWeek();renderMonth();showScreen('week');
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 </script>
 </body></html>
