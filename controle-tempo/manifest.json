@@ -4,8 +4,8 @@
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#101522",
-  "theme_color": "#151b2b",
+  "background_color": "#f6f5f2",
+  "theme_color": "#f5f3ef",
   "description": "Controle semanal de tempo fora de casa e atividades.",
   "icons": [{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
 }
